@@ -24,10 +24,10 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(UserNotFoundException.class)
-    public ResponseEntity<Map<String, String>> handlePatientNotFoundException(UserNotFoundException ex) {
-        log.warn("Patient not found exception: {}", ex.getMessage());
+    public ResponseEntity<Map<String, String>> handleUserNotFoundException(UserNotFoundException ex) {
+        log.warn("User not found exception: {}", ex.getMessage());
         Map<String, String> error = new HashMap<>();
-        error.put("message", "Patient not found");
+        error.put("message", "User not found");
         return ResponseEntity.badRequest().body(error);
     }
 }
