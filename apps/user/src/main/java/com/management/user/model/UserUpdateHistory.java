@@ -57,7 +57,6 @@ public class UserUpdateHistory {
 
 
     // ----- Getters And Setters -----
-
     public UUID getId() {
         return id;
     }
