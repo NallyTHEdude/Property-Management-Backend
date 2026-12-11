@@ -25,13 +25,9 @@ public class UserService {
 
     // ----- Endpoint Functions -----
     public UserResponseDTO getUserById(UUID id) {
-        User existingUser =  userRepository.findById(id).orElseThrow(
+        User existingUser =  userRepository.findByIdAndDeletedAtIsNull(id).orElseThrow(
                 () -> new UserNotFoundException("User not found with ID: " + id)
         );
-
-        if(existingUser.getDeletedAt() != null ) {
-            throw new UserNotFoundException("User not found with ID: " + id);
-        }
 
         return UserMapper.toDto(existingUser);
     }
