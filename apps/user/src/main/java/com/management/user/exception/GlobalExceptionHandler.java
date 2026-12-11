@@ -30,4 +30,22 @@ public class GlobalExceptionHandler {
         error.put("message", "User not found");
         return ResponseEntity.badRequest().body(error);
     }
+
+    @ExceptionHandler(EmailAlreadyExistsException.class)
+    public ResponseEntity<Map<String, String>> handleEmailAlreadyExistsException(EmailAlreadyExistsException ex) {
+        log.warn("Email already exists exception: {}", ex.getMessage());
+        Map<String, String> error = new HashMap<>();
+        error.put("message", "Email already exists");
+        return ResponseEntity.badRequest().body(error);
+    }
+
+    @ExceptionHandler(PhoneNumberAlreadyExistsException.class)
+    public ResponseEntity<Map<String, String>> handlePhoneNumberAlreadyExistsException(EmailAlreadyExistsException ex) {
+        log.warn("Phone number already exists exception: {}", ex.getMessage());
+        Map<String, String> error = new HashMap<>();
+        error.put("message", "Phone number already exists");
+        return ResponseEntity.badRequest().body(error);
+    }
+
+
 }
