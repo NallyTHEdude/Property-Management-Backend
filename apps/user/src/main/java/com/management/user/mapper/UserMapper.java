@@ -22,7 +22,6 @@ public class UserMapper {
         user.setName(userRequestDTO.getName());
         user.setEmail(userRequestDTO.getEmail());
         user.setPhoneNumber(userRequestDTO.getPhoneNumber());
-        user.setRole(userRequestDTO.getRole());
         return user;
     }
 }

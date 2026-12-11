@@ -1,6 +1,5 @@
 package com.management.user.dto;
 
-import com.management.user.enums.UserRole;
 import jakarta.validation.constraints.*;
 
 public class UserRequestDTO {
@@ -16,9 +15,6 @@ public class UserRequestDTO {
     @NotBlank
     @Pattern(regexp = "^[6-9]\\d{9}$", message = "Phone number should be valid with 10 digits")
     private String phoneNumber;
-
-    @NotNull(message = "Role is required")
-    private UserRole role;
 
 
     // ----- Getters And Setters -----
@@ -44,13 +40,5 @@ public class UserRequestDTO {
 
     public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
-    }
-
-    public UserRole getRole() {
-        return role;
-    }
-
-    public void setRole(UserRole role) {
-        this.role = role;
     }
 }
