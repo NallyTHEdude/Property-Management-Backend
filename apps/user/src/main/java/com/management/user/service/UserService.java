@@ -28,6 +28,11 @@ public class UserService {
         User existingUser =  userRepository.findById(id).orElseThrow(
                 () -> new UserNotFoundException("User not found with ID: " + id)
         );
+
+        if(existingUser.getDeletedAt() != null ) {
+            throw new UserNotFoundException("User not found with ID: " + id);
+        }
+
         return UserMapper.toDto(existingUser);
     }
 
