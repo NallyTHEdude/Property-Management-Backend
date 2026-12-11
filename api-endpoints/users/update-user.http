@@ -1,0 +1,9 @@
+### PUT request for updating a user using id
+PUT localhost:4000/user/55301b20-eabd-4d08-9806-43a4361af1b6
+Content-Type: application/json
+
+{
+  "email": "test_tenant1@gmail.com",
+}
+
+###
