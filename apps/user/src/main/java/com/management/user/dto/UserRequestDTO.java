@@ -1,5 +1,6 @@
 package com.management.user.dto;
 
+import com.management.user.dto.validators.CreateUserValidationGroup;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
@@ -7,15 +8,15 @@ import jakarta.validation.constraints.Size;
 
 public class UserRequestDTO {
 
-    @NotBlank(message = "Name is required")
+    @NotBlank(groups = CreateUserValidationGroup.class, message = "Name is required")
     @Size(max = 30, message = "Name cannot exceed 30 characters")
     private String name;
 
-    @NotBlank(message = "Email cannot be blank")
+    @NotBlank(groups = CreateUserValidationGroup.class, message = "Email cannot be blank")
     @Email(message = "Email should be valid")
     private String email;
 
-    @NotBlank
+    @NotBlank(groups = CreateUserValidationGroup.class, message = "Phone number is required")
     @Pattern(regexp = "^[6-9]\\d{9}$", message = "Phone number should be valid with 10 digits")
     private String phoneNumber;
 
