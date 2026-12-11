@@ -1,0 +1,11 @@
+### GET request to example server
+POST localhost:4000/user/tenant
+Content-Type: application/json
+
+{
+  "name": "TestTenant1",
+  "email": "test_tenant1@example.com",
+  "phoneNumber": "9876543210"
+}
+
+###
