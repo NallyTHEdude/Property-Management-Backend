@@ -54,5 +54,5 @@ public class UserController {
         return ResponseEntity.ok().body(updatedUser);
     }
 
-    //TODO: ADD UPDATE AND DELETE USERS
+    //TODO: ADD DELETE USERS ROUTE
 }
