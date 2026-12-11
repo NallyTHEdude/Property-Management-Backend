@@ -1,3 +1,3 @@
-### GET request to example server
+### GET: get user by id
 GET localhost:4000/user/6b8ba806-8a29-4057-9bfd-c6788236a671
 ###

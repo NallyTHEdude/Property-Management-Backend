@@ -1,4 +1,4 @@
-### GET request to example server
+### POST: Create tenant route
 POST localhost:4000/user/tenant
 Content-Type: application/json
 
