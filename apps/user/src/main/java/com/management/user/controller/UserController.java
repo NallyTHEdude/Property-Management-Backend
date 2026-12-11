@@ -6,9 +6,9 @@ import com.management.user.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
 
 @Controller
 @RequestMapping("/user")
@@ -20,6 +20,12 @@ public class UserController {
         this.userService = userService;
     }
 
+    // ----- Endpoints -----
+    @GetMapping("/{id}")
+    public ResponseEntity<UserResponseDTO> getUserById(@PathVariable UUID id) {
+        UserResponseDTO existingUser = userService.getUserById(id);
+        return ResponseEntity.ok().body(existingUser);
+    }
 
     @PostMapping("/tenant")
     public ResponseEntity<UserResponseDTO> createTenant(@Valid @RequestBody UserRequestDTO userRequestDTO) {
