@@ -38,4 +38,6 @@ public class UserController {
         UserResponseDTO newOwner = userService.createOwner(userRequestDTO);
         return ResponseEntity.ok().body(newOwner);
     }
+
+    //TODO: ADD UPDATE AND DELETE USERS
 }

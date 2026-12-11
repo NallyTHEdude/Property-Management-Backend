@@ -40,6 +40,7 @@ public class UserService {
         return this.createUserHelper(userRequestDTO, UserRole.OWNER);
     }
 
+    // TODO: ADD UPDATE AND DELETE USERS
 
     // ----- Helper functions -----
     private UserResponseDTO createUserHelper(UserRequestDTO userRequestDTO, UserRole userRole) {
