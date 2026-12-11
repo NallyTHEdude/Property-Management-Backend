@@ -40,7 +40,33 @@ public class UserService {
         return this.createUserHelper(userRequestDTO, UserRole.OWNER);
     }
 
-    // TODO: ADD UPDATE AND DELETE USERS
+    public UserResponseDTO updateUser(UUID id, UserRequestDTO userRequestDTO) {
+        User existingUser = userRepository.findByIdAndDeletedAtIsNull(id).orElseThrow(
+                () -> new UserNotFoundException("User not found with ID: "+ id)
+        );
+
+        if(userRequestDTO.getEmail() != null) {
+            if (userRepository.existsByEmailAndIdNot(userRequestDTO.getEmail(), id)) {
+                throw new EmailAlreadyExistsException("User with this email already exists: " + userRequestDTO.getEmail());
+            }
+
+            existingUser.setEmail(userRequestDTO.getEmail());
+        }
+
+        if (userRequestDTO.getName() != null) {
+            existingUser.setName(userRequestDTO.getName());
+        }
+
+        if (userRequestDTO.getPhoneNumber() != null) {
+            existingUser.setPhoneNumber(userRequestDTO.getPhoneNumber());
+        }
+
+        User updatedUser = userRepository.save(existingUser);
+
+        return UserMapper.toDto(updatedUser);
+    }
+
+    // TODO: DELETE USERS
 
     // ----- Helper functions -----
     private UserResponseDTO createUserHelper(UserRequestDTO userRequestDTO, UserRole userRole) {

@@ -4,8 +4,10 @@ import com.management.user.dto.UserRequestDTO;
 import com.management.user.dto.UserResponseDTO;
 import com.management.user.service.UserService;
 import jakarta.validation.Valid;
+import jakarta.validation.groups.Default;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
@@ -37,6 +39,12 @@ public class UserController {
     public ResponseEntity<UserResponseDTO> createOwner(@Valid @RequestBody UserRequestDTO userRequestDTO) {
         UserResponseDTO newOwner = userService.createOwner(userRequestDTO);
         return ResponseEntity.ok().body(newOwner);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<UserResponseDTO> updateUser(@PathVariable UUID id, @Validated({Default.class}) @RequestBody UserRequestDTO userRequestDTO) {
+        UserResponseDTO updatedUser = userService.updateUser(id, userRequestDTO);
+        return ResponseEntity.ok().body(updatedUser);
     }
 
     //TODO: ADD UPDATE AND DELETE USERS
