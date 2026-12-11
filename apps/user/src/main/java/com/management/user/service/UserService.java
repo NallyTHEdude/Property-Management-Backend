@@ -25,7 +25,7 @@ public class UserService {
 
     // ----- Endpoint Functions -----
     public UserResponseDTO getUserById(UUID id) {
-        User existingUser =  userRepository.findByIdAndDeletedAtIsNull(id).orElseThrow(
+        User existingUser = userRepository.findByIdAndDeletedAtIsNull(id).orElseThrow(
                 () -> new UserNotFoundException("User not found with ID: " + id)
         );
 
@@ -43,12 +43,12 @@ public class UserService {
 
     // ----- Helper functions -----
     private UserResponseDTO createUserHelper(UserRequestDTO userRequestDTO, UserRole userRole) {
-        if(userRepository.existsByEmail(userRequestDTO.getEmail())) {
+        if (userRepository.existsByEmail(userRequestDTO.getEmail())) {
             throw new EmailAlreadyExistsException("User already exists with this email: " + userRequestDTO.getEmail());
         }
 
-        if(userRepository.existsByPhoneNumber(userRequestDTO.getPhoneNumber())) {
-            throw new PhoneNumberAlreadyExistsException("User already exists with this phone number: "+ userRequestDTO.getPhoneNumber());
+        if (userRepository.existsByPhoneNumber(userRequestDTO.getPhoneNumber())) {
+            throw new PhoneNumberAlreadyExistsException("User already exists with this phone number: " + userRequestDTO.getPhoneNumber());
         }
 
         User newUser = UserMapper.toModel(userRequestDTO);
