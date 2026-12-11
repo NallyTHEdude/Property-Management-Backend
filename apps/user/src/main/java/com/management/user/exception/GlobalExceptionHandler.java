@@ -2,6 +2,7 @@ package com.management.user.exception;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -20,7 +21,7 @@ public class GlobalExceptionHandler {
         ex.getBindingResult().getFieldErrors().forEach(error -> {
             errors.put(error.getField(), error.getDefaultMessage());
         });
-        return ResponseEntity.badRequest().body(errors);
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errors);
     }
 
     @ExceptionHandler(UserNotFoundException.class)
@@ -28,7 +29,7 @@ public class GlobalExceptionHandler {
         log.warn("User not found exception: {}", ex.getMessage());
         Map<String, String> error = new HashMap<>();
         error.put("message", "User not found");
-        return ResponseEntity.badRequest().body(error);
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
     }
 
     @ExceptionHandler(EmailAlreadyExistsException.class)
@@ -36,15 +37,15 @@ public class GlobalExceptionHandler {
         log.warn("Email already exists exception: {}", ex.getMessage());
         Map<String, String> error = new HashMap<>();
         error.put("message", "Email already exists");
-        return ResponseEntity.badRequest().body(error);
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
     }
 
     @ExceptionHandler(PhoneNumberAlreadyExistsException.class)
-    public ResponseEntity<Map<String, String>> handlePhoneNumberAlreadyExistsException(EmailAlreadyExistsException ex) {
+    public ResponseEntity<Map<String, String>> handlePhoneNumberAlreadyExistsException(PhoneNumberAlreadyExistsException ex) {
         log.warn("Phone number already exists exception: {}", ex.getMessage());
         Map<String, String> error = new HashMap<>();
         error.put("message", "Phone number already exists");
-        return ResponseEntity.badRequest().body(error);
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
     }
 
 
